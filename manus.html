@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Improved - Netflix Smart TV Certification Guide</title>
+    <style>
+        :root {
+            --primary-red: #e50914;
+            --text-primary: #333;
+            --text-secondary: #555;
+            --background-main: #f7f7f7;
+            --background-content: #ffffff;
+            --border-light: #eee;
+            --border-medium: #ddd;
+            
+            --note-bg: #fff3cd;
+            --note-border: #ffeb8e;
+            --note-text: #664d03;
+
+            --action-bg: #e6f7ff;
+            --action-border: #91d5ff;
+            --action-title: #0050b3;
+            
+            --tool-bg: #e9ecef;
+            --tool-text: #505050;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+            line-height: 1.7;
+            margin: 0;
+            background-color: var(--background-main);
+            color: var(--text-primary);
+        }
+
+        .page-wrapper {
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 20px;
+            gap: 40px;
+        }
+
+        /* --- Sidebar Navigation --- */
+        .sidebar {
+            width: 240px;
+            flex-shrink: 0;
+            position: sticky;
+            top: 40px;
+        }
+        
+        .sidebar h3 {
+            font-size: 1em;
+            font-weight: 600;
+            margin: 0 0 15px 0;
+            color: var(--text-primary);
+        }
+
+        .sidebar ol {
+            list-style-type: none;
+            padding-left: 0;
+            margin: 0;
+            counter-reset: section-counter;
+        }
+
+        .sidebar li {
+            margin-bottom: 10px;
+            counter-increment: section-counter;
+        }
+
+        .sidebar a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.9em;
+            transition: color 0.2s ease;
+        }
+
+        .sidebar a::before {
+            content: counter(section-counter) ". ";
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .sidebar a:hover {
+            color: var(--primary-red);
+        }
+
+        /* --- Main Content --- */
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: var(--background-content);
+            padding: 40px 50px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid var(--border-light);
+        }
+
+        h1, h2, h3 {
+            color: var(--primary-red);
+            line-height: 1.3;
+        }
+
+        h1 {
+            text-align: center;
+            margin: 0 0 40px 0;
+            font-size: 2.5em;
+        }
+
+        h2 {
+            font-size: 1.8em;
+            border-bottom: 3px solid var(--border-light);
+            padding-bottom: 15px;
+            margin: 60px 0 25px 0;
+        }
+        h2:first-of-type {
+            margin-top: 0;
+        }
+
+        h3 {
+            font-size: 1.3em;
+            margin: 35px 0 15px 0;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        p, ul, ol {
+            margin-bottom: 1.2em;
+        }
+
+        ul, ol {
+            padding-left: 25px;
+        }
+        
+        b, strong {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .section-icon {
+            width: 24px;
+            height: 24px;
+            opacity: 0.7;
+        }
+
+        .note {
+            background-color: var(--note-bg);
+            border-left: 5px solid var(--note-border);
+            margin: 25px 0;
+            padding: 15px 20px;
+            border-radius: 0 6px 6px 0;
+            color: var(--note-text);
+        }
+        
+        .action-item {
+            background-color: var(--action-bg);
+            border: 1px solid var(--action-border);
+            margin: 25px 0;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .action-item > b {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            color: var(--action-title);
+        }
+        
+        .action-item ul {
+            margin-bottom: 0;
+        }
+
+        .tool {
+            font-family: "SF Mono", "Fira Code", "Consolas", monospace;
+            background-color: var(--tool-bg);
+            color: var(--tool-text);
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-size: 0.85em;
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 1200px) {
+            .sidebar {
+                display: none;
+            }
+            .page-wrapper {
+                padding: 15px;
+            }
+            .container {
+                padding: 25px;
+            }
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <nav class="sidebar">
+            <h3>Contents</h3>
+            <ol>
+                <li><a href="#introduction">Introduction</a></li>
+                <li><a href="#key-areas">Key Certification Areas</a></li>
+                <li><a href="#certification-process">The Certification Process</a></li>
+                <li><a href="#exceptions">Communication for Exceptions</a></li>
+                <li><a href="#certified-chipsets">Certified Chipsets</a></li>
+                <li><a href="#post-certification">Post-Certification</a></li>
+                <li><a href="#os-differences">Linux vs. Android</a></li>
+                <li><a href="#other-devices">Other Device Types</a></li>
+            </ol>
+        </nav>
+
+        <main class="container">
+            <h1>Netflix Smart TV Certification Guide <br>(Linux-based)</h1>
+
+            <div class="note">
+                <strong>Important Note:</strong> This guide provides a general overview based on industry knowledge. For the most accurate and up-to-date requirements, direct engagement with Netflix's official partner program is essential.
+            </div>
+
+            <h2 id="introduction">1. Introduction: Certifying Your Linux-Based Smart TV for Netflix</h2>
+            <p>Netflix certification is crucial for ensuring a high-quality streaming experience on your Smart TV devices. For Linux-based systems, this process involves rigorous testing to meet Netflix's performance, security, and user experience standards. This guide focuses on actionable steps and relevant tools for TV producers.</p>
+
+            <h2 id="key-areas">2. Key Certification Areas &amp; Actionable Steps</h2>
+
+            <h3 id="performance"><svg class="section-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg> 2.1. Performance and Responsiveness</h3>
+            <p>Netflix demands a fluid and fast user experience. Your device must demonstrate:</p>
+            <ul>
+                <li><b>Fast App Launch:</b> The Netflix application should launch within a few seconds.</li>
+                <li><b>Snappy UI Navigation:</b> Smooth transitions and quick response to remote commands.</li>
+                <li><b>Quick Playback Start:</b> Content should begin playing almost instantly after selection.</li>
+                <li><b>Sustained Performance:</b> No degradation in performance during extended viewing, especially for 4K HDR content.</li>
+            </ul>
+            <div class="action-item">
+                <b><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="24" height="24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg> Actionable Steps &amp; Tools:</b>
+                <ul>
+                    <li><b>Benchmark Testing:</b> Use performance profiling tools to measure app launch times, UI frame rates, and CPU/GPU utilization.</li>
+                    <li><b>Memory Management:</b> Implement efficient memory allocation to prevent slowdowns. Tools like <span class="tool">valgrind</span> (for Linux) can help identify memory leaks.</li>
+                    <li><b>Thermal Management:</b> Ensure your device's cooling system can handle sustained high-performance demands without throttling.</li>
+                </ul>
+            </div>
+
+            <h3 id="ux-compliance"><svg class="section-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 3.75H6A2.25 2.25 0 003.75 6v1.5M16.5 3.75H18A2.25 2.25 0 0120.25 6v1.5m0 9V18A2.25 2.25 0 0118 20.25h-1.5m-9 0H6A2.25 2.25 0 013.75 18v-1.5M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg> 2.2. User Experience (UX) and UI Compliance</h3>
+            <p>Adherence to Netflix's UI/UX guidelines ensures a consistent brand experience.</p>
+            <ul>
+                <li><b>Netflix Button Integration:</b> Ensure a dedicated Netflix button on the remote functions correctly and launches the app instantly.</li>
+                <li><b>App Discoverability:</b> The Netflix app should be easily found and prominently displayed on the TV's home screen.</li>
+                <li><b>Branding Accuracy:</b> Correct and consistent use of Netflix logos and branding elements.</li>
+            </ul>
+            <div class="action-item">
+                <b><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="24" height="24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg> Actionable Steps &amp; Tools:</b>
+                <ul>
+                    <li><b>UI/UX Review:</b> Conduct thorough manual testing against Netflix's latest UI guidelines.</li>
+                    <li><b>Accessibility Testing:</b> Ensure the app is accessible to users with disabilities (e.g., screen reader compatibility).</li>
+                </ul>
+            </div>
+
+            <h3 id="drm-security"><svg class="section-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.286zm0 13.036h.008v.008h-.008v-.008z" /></svg> 2.3. Security and Content Protection (DRM)</h3>
+            <p>Robust security is non-negotiable for Netflix content.</p>
+            <ul>
+                <li><b>Widevine DRM:</b> Implement Widevine L1 (hardware-backed) for secure playback of HD content.</li>
+                <li><b>HDCP 2.2:</b> Ensure correct implementation for HDMI outputs, especially for 4K content.</li>
+                <li><b>Secure Boot &amp; TEE:</b> Utilize a Trusted Execution Environment (TEE) to protect cryptographic keys and sensitive data.</li>
+            </ul>
+             <div class="action-item">
+                <b><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="24" height="24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg> Actionable Steps &amp; Tools:</b>
+                <ul>
+                    <li><b>DRM Integration Kits:</b> Utilize Netflix-provided DRM SDKs and validation tools.</li>
+                    <li><b>Security Audits:</b> Conduct penetration testing and vulnerability assessments.</li>
+                    <li><b>Firmware Integrity Checks:</b> Implement mechanisms to verify firmware authenticity.</li>
+                </ul>
+            </div>
+            
+            <h3 id="tech-specs"><svg class="section-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.343 3.94c.09-.542.56-1.002 1.118-1.118l1.121-.224a1.125 1.125 0 011.316.974l.217 1.135M14.657 3.94h.008v.008h-.008v-.008a1.125 1.125 0 10-2.25 0v.008h.008v-.008zm-5.008 3.327l.217-1.135a1.125 1.125 0 011.316-.974l1.121.224c.558.116 1.029.576 1.118 1.118l.217 1.135m-6.04 3.327a1.125 1.125 0 10-2.25 0v.008h.008V10.59m0 0c0 .327.039.651.118.966l.217 1.135c.09.542.56 1.002 1.118 1.118l1.121.224a1.125 1.125 0 001.316-.974l.217-1.135M14.657 10.59h.008v.008h-.008v-.008a1.125 1.125 0 00-2.25 0v.008h.008v-.008zm-5.008 3.327l.217 1.135a1.125 1.125 0 001.316.974l1.121-.224c.558-.116 1.029-.576 1.118-1.118l.217-1.135M14.657 13.917h.008v.008h-.008v-.008a1.125 1.125 0 00-2.25 0v.008h.008v-.008z" /></svg> 2.4. Technical Specifications</h3>
+            <p>Your device must support the necessary codecs and formats for optimal Netflix streaming.</p>
+            <ul>
+                <li><b>Video Codecs:</b> Support for H.264 (AVC) and H.265 (HEVC) is critical.</li>
+                <li><b>Audio Codecs:</b> Support for Dolby Digital, Dolby Digital Plus, and Dolby Atmos.</li>
+                <li><b>HDR Support:</b> Accurate implementation of standards like Dolby Vision and HDR10+.</li>
+            </ul>
+            <div class="action-item">
+                <b><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="24" height="24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg> Actionable Steps &amp; Tools:</b>
+                <ul>
+                    <li><b>Codec Testing:</b> Use media analysis tools like <span class="tool">ffmpeg</span> to verify correct decoding.</li>
+                    <li><b>HDR Validation:</b> Test HDR playback on a calibrated display to ensure accurate color reproduction.</li>
+                    <li><b>Network Stack Optimization:</b> Tune your Linux network stack for efficient streaming.</li>
+                </ul>
+            </div>
+            
+            <h3 id="connectivity"><svg class="section-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.288 15.038a5.25 5.25 0 017.424 0M5.106 11.856c3.807-3.808 9.98-3.808 13.788 0M1.924 8.674c5.565-5.565 14.587-5.565 20.152 0M12.53 18.22l-.53.53-.53-.53a.75.75 0 011.06 0z" /></svg> 2.5. Network Connectivity and Stability</h3>
+            <p>A robust and stable internet connection is vital.</p>
+            <ul>
+                <li><b>Wi-Fi/Ethernet Performance:</b> Consistent high-speed connectivity.</li>
+                <li><b>Adaptive Bitrate Streaming:</b> Seamless quality switching based on network conditions.</li>
+            </ul>
+            <div class="action-item">
+                <b><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="24" height="24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg> Actionable Steps &amp; Tools:</b>
+                <ul>
+                    <li><b>Network Emulation:</b> Use tools like <span class="tool">netem</span> on Linux to test performance under various network conditions.</li>
+                    <li><b>Throughput Monitoring:</b> Monitor network throughput and buffer levels during streaming to identify bottlenecks.</li>
+                </ul>
+            </div>
+
+            <h2 id="certification-process">3. The Certification Process: Actionable Steps</h2>
+            <p>The process is iterative and collaborative, with a strong emphasis on self-testing and data-driven validation.</p>
+            <ol>
+                <li><b>Initial Engagement:</b> Contact Netflix's partner program. Be prepared to share detailed technical specifications.</li>
+                <li><b>SDK Integration:</b> Integrate the Netflix SDK for Linux into your TV's firmware. This is a significant engineering effort.</li>
+                <li><b>Extensive Self-Testing:</b> Utilize Netflix-provided automated test suites and your own internal QA. This is where most issues are identified and resolved.</li>
+                <li><b>Formal Submission:</b> Submit your device to Netflix for lab validation.</li>
+                <li><b>Iterative Feedback &amp; Remediation:</b> Be prepared for Netflix to identify issues. Rapidly fix and resubmit.</li>
+                <li><b>Approval:</b> Once all criteria are met, certification is granted.</li>
+            </ol>
+
+            <h2 id="exceptions">4. Communication with Netflix Managers for Exceptions</h2>
+            <p>Direct communication for exceptions is for specific, well-justified cases, not routine issues.</p>
+            <div class="action-item">
+                <b><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="24" height="24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg> Actionable Steps:</b>
+                <ul>
+                    <li><b>Prepare a Detailed Justification:</b> Clearly explain why a requirement cannot be met, the impact, and proposed mitigations.</li>
+                    <li><b>Proactive Engagement:</b> Initiate these discussions early in the process.</li>
+                    <li><b>Focus on User Experience:</b> Emphasize how your proposed exception still delivers a high-quality Netflix experience.</li>
+                </ul>
+            </div>
+
+            <h2 id="certified-chipsets">5. Devices with Already Certified Chipsets</h2>
+            <p>A pre-certified chipset streamlines, but does not eliminate, full device certification.</p>
+            <div class="action-item">
+                <b><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="24" height="24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg> Actionable Steps:</b>
+                <ul>
+                    <li><b>Leverage Chipset Documentation:</b> Utilize the manufacturer's documentation regarding Netflix compatibility.</li>
+                    <li><b>Focus on Integration:</b> Your primary focus will be on how your OS, drivers, and UI integrate with the chipset.</li>
+                    <li><b>Validate Full System Performance:</b> The entire TV's performance must still be thoroughly tested.</li>
+                </ul>
+            </div>
+
+            <h2 id="post-certification">6. Post-Certification Considerations and Ongoing Compliance</h2>
+            <p>Certification is an ongoing commitment. <b>Major OS updates</b> will almost certainly require recertification, as will significant changes to core components like DRM.</p>
+            
+            <h2 id="os-differences">7. Linux vs. Android-Based Smart TVs: Key Differences for Netflix</h2>
+            <p>The OS impacts integration and updates:</p>
+            <ul>
+                <li><b>Android-Based:</b> Standardized framework, often simpler initial development due to well-defined APIs. App updates via Play Store.</li>
+                <li><b>Linux-Based (e.g., WebOS, Tizen):</b> Proprietary OS, requiring custom development. App updates typically pushed by the TV manufacturer. Potentially more control but also more responsibility.</li>
+            </ul>
+
+            <h2 id="other-devices">8. Other Device Types</h2>
+            <p>These principles also apply to streaming sticks, set-top boxes, and game consoles, with process specifics varying by device type and ecosystem.</p>
+
+        </main>
+    </div>
+</body>
+</html>
